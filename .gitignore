@@ -1,0 +1,13 @@
+node_modules/
+.next/
+out/
+coverage/
+.vercel/
+.env*
+!.env.example
+*.csv
+*.xlsx
+*.pdf
+*.log
+.DS_Store
+*.tsbuildinfo
