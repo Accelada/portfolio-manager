@@ -20,6 +20,10 @@ npm run typecheck
 npm run build
 ```
 
+## Persistencia en desarrollo
+
+Las migraciones se describen en [el esquema](docs/DATA_SCHEMA.md); las dos primeras se han aplicado en producción con autorización. Para cambios posteriores, usa una rama de desarrollo autorizada y define `DATABASE_URL_DIRECT` antes de ejecutar `npm run db:migrate`. No apliques cambios adicionales en producción sin autorización. La autenticación, la importación y la consulta de datos persistidos aún no están implementadas; la web sigue siendo una demo sintética.
+
 Next.js permite desplegar el proyecto en Vercel sin configuraci?n adicional. `.env.example` documenta las variables reservadas para una integraci?n futura con Supabase; no existe conexi?n activa. No introducir secretos en variables p?blicas ni subir extractos o datos personales.
 
 Consulta [arquitectura](docs/arquitectura.md), [metodolog?a](docs/metodologia.md) y [hoja de ruta](docs/hoja-de-ruta.md).

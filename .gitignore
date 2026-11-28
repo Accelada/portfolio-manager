@@ -11,3 +11,10 @@ coverage/
 *.log
 .DS_Store
 *.tsbuildinfo
+private-data/
+*.sqlite
+*.sqlite3
+*.db
+*.dump
+*.bak
+backups/

@@ -1,0 +1,9 @@
+# Importación prevista
+
+Los archivos se conservarán de forma privada y se vincularán a lote, filas, incidencias y hechos normalizados. Las huellas de archivo y claves fiables no sustituyen a la revisión de ejecuciones idénticas legítimas; los casos ambiguos deben conservar multiplicidad y mostrarse como conflicto. La confirmación debe bloquear la cuenta, operar en una transacción y no borrar hechos ausentes de extractos parciales.
+
+Existe un lector CSV genérico limitado que valida UTF-8, tamaño, estructura y cabeceras y conserva registros repetidos. Su número de registro es lógico, no una línea física cuando un campo contiene saltos de línea. La confirmación y persistencia de importaciones y la reconciliación permanecen deshabilitadas hasta validar formatos con fixtures sintéticos, controles de acceso y pruebas de idempotencia, concurrencia y rollback.
+
+Las funciones de `lib/importers/values.ts` validan fechas europeas y normalizan importes a cadenas decimales exactas. `lib/importers/degiro.ts` ofrece reconocimiento experimental de un conjunto reducido de cabeceras españolas y vista previa local; no valida ISIN, divisas, costes, variantes de cabeceras repetidas, conciliación ni correspondencia completa con exportaciones reales. Las filas de efectivo quedan sin clasificar. No se persiste ni se transmite ningún archivo. La vista previa no permite confirmar ni garantiza una importación correcta.
+
+`lib/importers/degiro-observed.ts` implementa una lectura independiente de la variante posicional española descrita en el algoritmo, conservando cabeceras vacías y duplicadas. Aún no está conectada a la vista previa ni normaliza todas las columnas. La numeración corresponde al registro lógico, no a la línea física. La clasificación de efectivo marca únicamente los conceptos reconocidos y deja los demás pendientes.
